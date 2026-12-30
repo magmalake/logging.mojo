@@ -1,8 +1,8 @@
 # logging.mojo
 
-[![mojoshelf](https://mojoshelf.org/badge/logging.svg)](https://mojoshelf.org/tins/logging) [![mojo nightly](https://mojoshelf.org/badge/logging/nightly.svg)](https://mojoshelf.org/tins/logging)
+[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-logging-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/logging) [![CI](https://github.com/magmalake/logging.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/logging.mojo/actions/workflows/ci.yml)
 
-> 💬 **Community:** questions, ideas, and show-and-tell live in [GitHub Discussions](https://github.com/millfolio/millfolio/discussions).
+Part of [**magmalake**](https://magmalake.org) — data lake building blocks in Mojo.
 
 Timestamped log lines for Mojo, **stamped at the moment of the call**.
 
@@ -34,17 +34,14 @@ Pure Mojo + libc, no extra dependencies. Consumers just add the include path:
 mojo build your.mojo -I ../logging.mojo/src
 ```
 
-## Install as a mojoshelf tin
+## Install
 
-Published on [mojoshelf](https://mojoshelf.org/tins/logging) as `logging`:
+From [Mojo Forge](https://forge.mojolang.org), in a pixi project:
 
 ```sh
-pixi shelf add logging     # pixi mode (git source dependency)
-shelf add logging          # or as a git submodule
+pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
+pixi add "mojo==1.3.0" "https://forge.mojolang.org::logging"
 ```
-
-Maintainers release new versions with `shelf publish` from the repo root
-(see [getting started](https://mojoshelf.org/getting-started)).
 
 ## Test
 
