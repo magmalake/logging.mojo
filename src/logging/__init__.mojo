@@ -14,7 +14,7 @@ Mojo binary (server, privacy_box, …) timestamps identically.
 """
 
 from std.ffi import external_call, c_int
-from std.memory import UnsafePointer, stack_allocation
+from std.memory import stack_allocation
 
 
 def _pad2(n: Int) -> String:
@@ -38,9 +38,8 @@ def timestamp() -> String:
     var tv = stack_allocation[2, Int64]()
     tv[unsafe_offset=0] = 0
     tv[unsafe_offset=1] = 0
-    var null = Pointer[NoneType, MutUntrackedOrigin](unsafe_from_address=Int(0))
     _ = external_call["gettimeofday", c_int](
-        tv.unsafe_bitcast[NoneType](), null
+        tv.unsafe_bitcast[NoneType](), Int(0)
     )
     var usec = Int(tv[unsafe_offset=1]) & 0xFFFFFFFF
 
