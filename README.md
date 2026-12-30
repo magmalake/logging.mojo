@@ -1,6 +1,6 @@
 # logging.mojo
 
-[![Mojo Forge](https://img.shields.io/badge/Mojo_Forge-logging-0ea5e9)](https://prefix.dev/channels/mojo-forge/packages/logging) [![CI](https://github.com/magmalake/logging.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/logging.mojo/actions/workflows/ci.yml)
+[![CI](https://github.com/magmalake/logging.mojo/actions/workflows/ci.yml/badge.svg)](https://github.com/magmalake/logging.mojo/actions/workflows/ci.yml)
 
 Part of [**magmalake**](https://magmalake.org) — data lake building blocks in Mojo.
 
@@ -36,12 +36,16 @@ mojo build your.mojo -I ../logging.mojo/src
 
 ## Install
 
-From [Mojo Forge](https://forge.mojolang.org), in a pixi project:
+It isn't published to a package channel. In a pixi project, install it from this
+repository:
 
 ```sh
-pixi workspace channel add https://conda.modular.com/max https://forge.mojolang.org
-pixi add "mojo==1.3.0" "https://forge.mojolang.org::logging"
+pixi workspace preview add pixi-build
+pixi add "mojo==1.3.0"
+pixi add --git https://github.com/magmalake/logging.mojo logging --branch main
 ```
+
+The project needs the `https://conda.modular.com/max` and `conda-forge` channels.
 
 ## Test
 
